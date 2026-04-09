@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskEngine - Legal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+        }
+        .glass {
+            background: rgba(30, 41, 59, 0.8);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            cursor: pointer;
+            padding: 0.5rem 0;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link:hover {
+            color: #38bdf8;
+        }
+        .nav-link.active {
+            color: #38bdf8;
+            border-bottom-color: #38bdf8;
+        }
+        .content-section {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+        .content-section.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        h1 {
+            font-size: 2.25rem;
+            color: #f8fafc;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+        h2 {
+            font-size: 1.5rem;
+            color: #f8fafc;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 0.5rem;
+        }
+        h3 {
+            font-size: 1.125rem;
+            color: #f1f5f9;
+            margin-top: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        p {
+            margin-bottom: 1rem;
+            line-height: 1.7;
+            color: #cbd5e1;
+        }
+        ul, ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+            color: #cbd5e1;
+        }
+        li {
+            margin-bottom: 0.5rem;
+            line-height: 1.6;
+        }
+        strong {
+            color: #f1f5f9;
+            font-weight: 600;
+        }
+        a {
+            color: #38bdf8;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+        a:hover {
+            text-decoration: underline;
+            color: #0ea5e9;
+        }
+        .language-selector {
+            background: rgba(51, 65, 85, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #f1f5f9;
+            padding: 0.5rem 1rem;
+            border-radius: 0.375rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-size: 0.875rem;
+            font-weight: 500;
+        }
+        .language-selector:hover {
+            background: rgba(51, 65, 85, 1);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+        .logo-icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%);
+            border-radius: 0.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 15px rgba(56, 189, 248, 0.2);
+        }
+        .last-updated {
+            color: #64748b;
+            font-size: 0.875rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) {
+            h1 { font-size: 1.875rem; }
+            h2 { font-size: 1.25rem; }
+            .nav-container { flex-direction: column; gap: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="glass">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                        </svg>
+                    </div>
+                    <span class="text-2xl font-bold tracking-tight">TaskEngine</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8 font-medium">
+                    <button onclick="showSection('privacy')" id="btn-privacy" class="nav-link active">Política de Privacidade</button>
+                    <button onclick="showSection('terms')" id="btn-terms" class="nav-link">Termos de Uso</button>
+                    <select id="language-selector" class="language-selector" onchange="changeLanguage(this.value)">
+                        <option value="pt">🇧🇷 Português</option>
+                        <option value="en">🇺🇸 English</option>
+                    </select>
+                </nav>
+                <div class="md:hidden">
+                    <select id="language-selector-mobile" class="language-selector" onchange="changeLanguage(this.value)">
+                        <option value="pt">🇧🇷 PT</option>
+                        <option value="en">🇺🇸 EN</option>
+                    </select>
+                </div>
+            </div>
+            <!-- Mobile Navigation -->
+            <div class="md:hidden flex gap-4 mt-4 font-medium">
+                <button onclick="showSection('privacy')" id="btn-privacy-mobile" class="nav-link active flex-1 text-sm">Privacidade</button>
+                <button onclick="showSection('terms')" id="btn-terms-mobile" class="nav-link flex-1 text-sm">Termos</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+            <div class="glass rounded-2xl p-8 md:p-12 shadow-2xl">
+                
+                <!-- Privacy Policy - Portuguese -->
+                <section id="privacy-pt" class="content-section active">
+                    <h1>Política de Privacidade</h1>
+                    <div class="last-updated">Última atualização: 8 de abril de 2026</div>
+                    
+                    <p>Esta Política de Privacidade descreve como o aplicativo <strong>TaskEngine</strong> ("nós", "nosso" ou "o Aplicativo") coleta, usa e divulga suas informações quando você utiliza nosso serviço. Ao usar o Aplicativo, você concorda com a coleta e o uso de informações de acordo com esta política.</p>
+
+                    <h2>1. Coleta e Uso de Informações</h2>
+                    <p>Coletamos vários tipos de informações para fornecer e melhorar nosso serviço para você.</p>
+
+                    <h3>Dados Pessoais</h3>
+                    <p>Ao usar nosso Aplicativo, podemos solicitar que você nos forneça certas informações de identificação pessoal que podem ser usadas para contatá-lo ou identificá-lo. As informações podem incluir:</p>
+                    <ul>
+                        <li><strong>Dados fornecidos pelo usuário:</strong> Tarefas criadas, editadas, categorias e datas associadas.</li>
+                        <li><strong>Informações de autenticação:</strong> (Funcionalidade planejada) E-mail e credenciais via Firebase Authentication.</li>
+                    </ul>
+
+                    <h3>Dados de Uso</h3>
+                    <p>Podemos coletar informações sobre como o Aplicativo é acessado, incluindo tipo de dispositivo, sistema operacional, identificadores exclusivos e dados de diagnóstico.</p>
+
+                    <h2>2. Uso dos Dados</h2>
+                    <p>O TaskEngine utiliza os dados coletados para:</p>
+                    <ul>
+                        <li>Fornecer e manter as funcionalidades de gerenciamento de tarefas.</li>
+                        <li>Sincronização entre dispositivos (funcionalidade planejada).</li>
+                        <li>Melhorar a experiência do usuário e otimizar o desempenho.</li>
+                        <li>Segurança e prevenção de abusos.</li>
+                    </ul>
+
+                    <h2>3. Compartilhamento de Dados</h2>
+                    <p>O TaskEngine <strong>não vende seus dados pessoais</strong>. O compartilhamento ocorre apenas com:</p>
+                    <ul>
+                        <li><strong>Provedores de serviços:</strong> Como o Firebase (Google) para infraestrutura.</li>
+                        <li><strong>Obrigações legais:</strong> Quando exigido por autoridades públicas.</li>
+                    </ul>
+
+                    <h2>4. Armazenamento e Segurança</h2>
+                    <p>Seus dados são armazenados localmente via <strong>SQLDelight</strong> e, futuramente, em nuvem via <strong>Firestore</strong>. Adotamos criptografia e boas práticas de desenvolvimento para proteger suas informações, embora nenhum método seja 100% seguro.</p>
+
+                    <h2>5. Seus Direitos</h2>
+                    <p>Você pode acessar, retificar ou solicitar a exclusão de seus dados a qualquer momento, além de revogar permissões nas configurações do seu dispositivo.</p>
+
+                    <h2>6. Alterações nesta Política</h2>
+                    <p>Podemos atualizar nossa Política de Privacidade de tempos em tempos. Iremos notificá-lo de quaisquer alterações publicando a nova Política de Privacidade nesta página. Aconselhamos que você revise esta Política de Privacidade periodicamente para quaisquer alterações.</p>
+
+                    <h2>7. Contato</h2>
+                    <p>Dúvidas? Entre em contato pelo e-mail: <a href="mailto:andersonpsdev@gmail.com">andersonpsdev@gmail.com</a></p>
+                </section>
+
+                <!-- Terms of Use - Portuguese -->
+                <section id="terms-pt" class="content-section">
+                    <h1>Termos de Uso</h1>
+                    <div class="last-updated">Última atualização: 8 de abril de 2026</div>
+
+                    <p>Bem-vindo ao TaskEngine! Estes Termos de Uso regem o seu acesso e uso do aplicativo móvel TaskEngine. Ao usar o Serviço, você concorda com estes Termos.</p>
+
+                    <h2>1. Uso do Serviço</h2>
+                    <p>O TaskEngine é uma ferramenta de produtividade. Você deve ter pelo menos 13 anos para usar o aplicativo. Você é o único responsável pelo conteúdo que cria e gerencia no app.</p>
+
+                    <h2>2. Propriedade Intelectual</h2>
+                    <p>O Serviço, incluindo código, design e funcionalidades originais, é propriedade exclusiva do Provedor. O uso de nossas marcas sem autorização é proibido.</p>
+
+                    <h2>3. Limitações</h2>
+                    <p>Você concorda em não realizar engenharia reversa, tentar acesso não autorizado aos nossos sistemas ou usar robôs para minerar dados do Serviço.</p>
+
+                    <h2>4. Isenção de Responsabilidade</h2>
+                    <p>O Serviço é fornecido "como está", sem garantias de funcionamento ininterrupto ou livre de erros. O uso é por sua conta e risco.</p>
+
+                    <h2>5. Alterações</h2>
+                    <p>Reservamo-nos o direito de modificar estes termos a qualquer momento. Alterações materiais serão notificadas com antecedência.</p>
+
+                    <h2>6. Contato</h2>
+                    <p>Para questões jurídicas: <a href="mailto:andersonpsdev@gmail.com">andersonpsdev@gmail.com</a></p>
+                </section>
+
+                <!-- Privacy Policy - English -->
+                <section id="privacy-en" class="content-section">
+                    <h1>Privacy Policy</h1>
+                    <div class="last-updated">Last updated: April 8, 2026</div>
+                    
+                    <p>This Privacy Policy describes how the <strong>TaskEngine</strong> application ("we", "our" or "the Application") collects, uses and discloses your information when you use our service. By using the Application, you agree to the collection and use of information in accordance with this policy.</p>
+
+                    <h2>1. Information Collection and Use</h2>
+                    <p>We collect various types of information to provide and improve our service to you.</p>
+
+                    <h3>Personal Data</h3>
+                    <p>While using our Application, we may ask you to provide us with certain personally identifiable information that can be used to contact or identify you. Information may include:</p>
+                    <ul>
+                        <li><strong>User-provided data:</strong> Tasks created, edited, categories and associated dates.</li>
+                        <li><strong>Authentication information:</strong> (Planned functionality) Email and credentials via Firebase Authentication.</li>
+                    </ul>
+
+                    <h3>Usage Data</h3>
+                    <p>We may collect information about how the Application is accessed, including device type, operating system, unique identifiers and diagnostic data.</p>
+
+                    <h2>2. Use of Data</h2>
+                    <p>TaskEngine uses the collected data for:</p>
+                    <ul>
+                        <li>Providing and maintaining task management features.</li>
+                        <li>Cross-device synchronization (planned functionality).</li>
+                        <li>Improving user experience and optimizing performance.</li>
+                        <li>Security and abuse prevention.</li>
+                    </ul>
+
+                    <h2>3. Data Sharing</h2>
+                    <p>TaskEngine <strong>does not sell your personal data</strong>. Sharing occurs only with:</p>
+                    <ul>
+                        <li><strong>Service providers:</strong> Such as Firebase (Google) for infrastructure.</li>
+                        <li><strong>Legal obligations:</strong> When required by public authorities.</li>
+                    </ul>
+
+                    <h2>4. Storage and Security</h2>
+                    <p>Your data is stored locally via <strong>SQLDelight</strong> and, in the future, in the cloud via <strong>Firestore</strong>. We adopt encryption and best development practices to protect your information, although no method is 100% secure.</p>
+
+                    <h2>5. Your Rights</h2>
+                    <p>You can access, rectify or request deletion of your data at any time, as well as revoke permissions in your device settings.</p>
+
+                    <h2>6. Changes to this Policy</h2>
+                    <p>We may update our Privacy Policy from time to time. We will notify you of any changes by posting the new Privacy Policy on this page. We advise you to review this Privacy Policy periodically for any changes.</p>
+
+                    <h2>7. Contact</h2>
+                    <p>Questions? Contact us by email: <a href="mailto:andersonpsdev@gmail.com">andersonpsdev@gmail.com</a></p>
+                </section>
+
+                <!-- Terms of Use - English -->
+                <section id="terms-en" class="content-section">
+                    <h1>Terms of Use</h1>
+                    <div class="last-updated">Last updated: April 8, 2026</div>
+
+                    <p>Welcome to TaskEngine! These Terms of Use govern your access to and use of the TaskEngine mobile application. By using the Service, you agree to these Terms.</p>
+
+                    <h2>1. Use of the Service</h2>
+                    <p>TaskEngine is a productivity tool. You must be at least 13 years old to use the application. You are solely responsible for the content you create and manage in the app.</p>
+
+                    <h2>2. Intellectual Property</h2>
+                    <p>The Service, including code, design and original functionalities, is the exclusive property of the Provider. Use of our trademarks without authorization is prohibited.</p>
+
+                    <h2>3. Limitations</h2>
+                    <p>You agree not to perform reverse engineering, attempt unauthorized access to our systems or use bots to mine data from the Service.</p>
+
+                    <h2>4. Disclaimer</h2>
+                    <p>The Service is provided "as is", without warranties of uninterrupted operation or freedom from errors. Use is at your own risk.</p>
+
+                    <h2>5. Changes</h2>
+                    <p>We reserve the right to modify these terms at any time. Material changes will be notified in advance.</p>
+
+                    <h2>6. Contact</h2>
+                    <p>For legal questions: <a href="mailto:andersonpsdev@gmail.com">andersonpsdev@gmail.com</a></p>
+                </section>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-12 text-center text-sm text-slate-500">
+        <p>&copy; 2026 TaskEngine. Developed by Anderson Santos.</p>
+    </footer>
+
+    <script>
+        let currentLanguage = 'pt';
+        let currentSection = 'privacy';
+
+        function showSection(section) {
+            currentSection = section;
+            updateDisplay();
+        }
+
+        function changeLanguage(lang) {
+            currentLanguage = lang;
+            document.getElementById('language-selector').value = lang;
+            document.getElementById('language-selector-mobile').value = lang;
+            document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en';
+            updateDisplay();
+        }
+
+        function updateDisplay() {
+            // Hide all sections
+            document.querySelectorAll('.content-section').forEach(section => {
+                section.classList.remove('active');
+            });
+
+            // Show the current section
+            const sectionId = `${currentSection}-${currentLanguage}`;
+            document.getElementById(sectionId).classList.add('active');
+
+            // Update navigation buttons
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+
+            document.getElementById(`btn-${currentSection}`).classList.add('active');
+            const mobileBtn = document.getElementById(`btn-${currentSection}-mobile`);
+            if (mobileBtn) {
+                mobileBtn.classList.add('active');
+            }
+
+            // Update page title
+            const titles = {
+                'pt': {
+                    'privacy': 'Política de Privacidade',
+                    'terms': 'Termos de Uso'
+                },
+                'en': {
+                    'privacy': 'Privacy Policy',
+                    'terms': 'Terms of Use'
+                }
+            };
+            document.title = `TaskEngine - ${titles[currentLanguage][currentSection]}`;
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateDisplay();
+        });
+    </script>
+</body>
+</html>
